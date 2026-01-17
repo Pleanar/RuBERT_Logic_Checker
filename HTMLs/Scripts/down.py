@@ -91,10 +91,10 @@ def fetch_url(url):
         return None
 
 links = [{
-        #     'work_type': 'russian',
-        #     'link_temp': 'https://neznaika.info/check/rus-write/{idx}.html',
-        #     'latest_work_id': 36028
-        # },{
+            'work_type': 'russian',
+            'link_temp': 'https://neznaika.info/check/rus-write/{idx}.html',
+            'latest_work_id': 36028
+        },{
             'work_type': 'literature',
             'link_temp': 'https://neznaika.info/check/lit-write/{idx}.html',
             'latest_work_id': 35987
