@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-main_dir = r'/home/pleanar/Рабочий стол/Bachelor_work/HTMLs'
+main_dir = r'/home/pleanar/Рабочий стол/Bachelor_work/HTMLs/Original'
 out_of = re.compile(r"\s+из\s+")
 spaces = re.compile(r"\s+")
 
