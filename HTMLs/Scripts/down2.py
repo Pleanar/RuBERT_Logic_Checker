@@ -144,7 +144,7 @@ def parse_content_2(soup, work_id):
 
     for child in error_block.children:
         if is_logical:
-            if "К4" in child.get_text():
+            if "К4" in child.get_text() or "К 4" in child.get_text():
                 is_logical = False
                 break
             error_content = {}

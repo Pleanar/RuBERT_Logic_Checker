@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 main_dir = Path('/home/pleanar/Рабочий стол/Bachelor_work/HTMLs/Original')
-folders = ['RUSSIAN', 'LITERATURE', 'FINAL_ESSAY', 'RUSSIAN_EGE', 'RUSSIAN_OGE', 'FINAL_ESSAY_2']
+folders = ['RUSSIAN', 'LITERATURE', 'FINAL_ESSAY', 'RUSSIAN_EGE', 'RUSSIAN_OGE', 'FINAL_ESSAY_2', 'RUSSIAN_EGE_K24']
 
 for folder_name in folders:
     folder = main_dir / folder_name
