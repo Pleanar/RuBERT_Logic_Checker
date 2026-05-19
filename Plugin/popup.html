@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RuBERT Logic Checker</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="popup">
+    <header class="popup-header">
+        <div>
+            <h1>RuBERT Logic Checker</h1>
+            <p class="muted">
+                Выделите текст на странице, добавьте фрагменты, отсортируйте и запустите анализ.
+            </p>
+        </div>
+
+        <div class="view-switch" role="tablist" aria-label="Разделы popup">
+            <button
+                    id="tab-analysis"
+                    class="tab-button is-active"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panel-analysis"
+            >
+                Анализ
+            </button>
+            <button
+                    id="tab-reference"
+                    class="tab-button"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-reference"
+            >
+                Справка L1–L9
+            </button>
+        </div>
+    </header>
+
+    <section
+            id="panel-analysis"
+            class="tab-panel is-active"
+            role="tabpanel"
+            aria-labelledby="tab-analysis"
+    >
+        <!-- Первая группа кнопок -->
+        <div class="actions">
+            <button id="add-selection" type="button">Добавить выделение</button>
+            <button id="remove-selection" class="secondary" type="button">Убрать выделение</button>
+            <button id="refresh-blocks" class="secondary" type="button">Обновить список</button>
+        </div>
+
+        <!-- Длина превью -->
+        <section class="controls">
+            <div class="setting-row">
+                <label for="preview-limit" class="label">Длина превью фрагментов</label>
+                <div class="setting-inline">
+                    <input
+                            id="preview-limit"
+                            type="number"
+                            min="40"
+                            max="1000"
+                            step="10"
+                            value="220"
+                    />
+                    <span class="small">символов</span>
+                </div>
+                <div class="small">
+                    Влияет только на отображение текста в расширении, не на сам анализ.
+                </div>
+            </div>
+        </section>
+
+        <!-- Выбранные фрагменты -->
+        <section class="fragments-block">
+            <div class="fragments-head">
+                <label class="label">Выбранные фрагменты</label>
+                <button id="clear-fragments" class="secondary" type="button">Очистить</button>
+            </div>
+
+            <div id="fragments-list" class="fragments-list"></div>
+            <div class="small">Порядок фрагментов влияет на формирование чанков для модели.</div>
+        </section>
+
+        <!-- Порог отображения -->
+        <section class="controls">
+            <div class="setting-row">
+                <label for="sensitivity-threshold" class="label">Порог отображения, %</label>
+                <div class="setting-inline">
+                    <input
+                            id="sensitivity-threshold"
+                            type="range"
+                            min="1"
+                            max="99"
+                            step="1"
+                            value="50"
+                    />
+                    <input
+                            id="sensitivity-threshold-number"
+                            type="number"
+                            min="1"
+                            max="99"
+                            step="1"
+                            value="50"
+                    />
+                </div>
+                <div class="small">
+                    Ниже этого порога класс не показывается в popup и не участвует в подсветке.
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <label for="highlight-token-limit" class="label">Количество токенов для подсветки</label>
+                <div class="setting-inline">
+                    <input
+                            id="highlight-token-limit"
+                            type="range"
+                            min="1"
+                            max="20"
+                            step="1"
+                            value="10"
+                    />
+                    <input
+                            id="highlight-token-limit-number"
+                            type="number"
+                            min="1"
+                            max="20"
+                            step="1"
+                            value="10"
+                    />
+                </div>
+                <div class="small">
+                    Сколько лучших токенов внимания брать для каждого отображаемого класса.
+                </div>
+            </div>
+        </section>
+
+        <!-- Чекбокс -->
+        <section class="controls">
+            <label class="mode-row">
+                <input type="checkbox" id="apply-highlights" checked />
+                <span>Подсвечивать найденные ошибки на странице после анализа</span>
+            </label>
+        </section>
+
+        <!-- Вторая группа кнопок -->
+        <div class="actions">
+            <button id="analyze-blocks" type="button">Запустить анализ</button>
+            <button id="clear-highlights" class="secondary" type="button">Снять подсветку</button>
+        </div>
+
+        <!-- Результаты -->
+        <section class="results-section">
+            <div class="results-head">
+                <h2>Результаты</h2>
+                <div id="status" class="status">Загрузка…</div>
+            </div>
+
+            <div id="results" class="results-list"></div>
+        </section>
+    </section>
+
+    <section
+            id="panel-reference"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-reference"
+            hidden
+    >
+        <section class="reference-section">
+            <div class="results-head">
+                <h2>Справка по меткам</h2>
+                <div class="small">
+                    Названия, описания и примеры для классов L1–L9.
+                </div>
+            </div>
+
+            <div id="reference-list" class="reference-list"></div>
+        </section>
+    </section>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

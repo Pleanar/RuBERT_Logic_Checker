@@ -5,3 +5,4 @@
 /RuSpellChecker/data/3grams-3.json filter=lfs diff=lfs merge=lfs -text
 /RuSpellChecker/data/3grams-3.txt filter=lfs diff=lfs merge=lfs -text
 /RusVectores/220/model.kv.vectors.npy filter=lfs diff=lfs merge=lfs -text
+/Plugin/model/rubert_multilabel_comments_ensemble.onnx filter=lfs diff=lfs merge=lfs -text
